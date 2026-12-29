@@ -1,3 +1,5 @@
+import os
+
 from huggingface_hub import HfApi
 
 api = HfApi()
@@ -6,8 +8,8 @@ api = HfApi()
 # Pl.: "szterlcourse/my_agent"
 repo_id = "DanFjs/RL_coursework_tetris"
 
-# Ide be kell írni a saját tokenedet, amit a Hugging Face oldalán tudsz létrehozni (https://huggingface.co/settings/token)
-token = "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"
+# A tokent a HF_TOKEN környezeti változóból olvassuk (https://huggingface.co/settings/tokens)
+token = os.environ["HF_TOKEN"]
 
 api.create_repo(
     repo_id=repo_id,
